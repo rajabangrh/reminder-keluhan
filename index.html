@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Keluhan RS KC Bandar Lampung</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f2ff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, #28a745, #007bff);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            background: #dc3545;
+            border-radius: 8px;
+        }
+
+        header a:hover {
+            background: #c82333;
+        }
+
+        /* Container */
+        .container {
+            padding: 15px;
+        }
+
+        /* Statistik */
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat b {
+            display: block;
+            font-size: 18px;
+        }
+
+        /* Form */
+        form input,
+        form select,
+        form textarea,
+        form button {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        form button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        form button:hover {
+            background-color: #218838;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.belum {
+            background-color: #f8d7da;
+        }
+
+        .card.selesai {
+            background-color: #d4edda;
+        }
+
+        .card b {
+            font-size: 18px;
+        }
+
+        .card .status {
+            font-weight: bold;
+        }
+
+        /* Tombol */
+        .card a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .card a.selesai {
+            background-color: #28a745;
+        }
+
+        .card a.hapus {
+            background-color: #dc3545;
+        }
+
+        .card a.selesai:hover {
+            background-color: #218838;
+        }
+
+        .card a.hapus:hover {
+            background-color: #c82333;
+        }
+
+        /* Prioritas */
+        .prioritas-Tinggi {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .prioritas-Sedang {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .prioritas-Rendah {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📋 Keluhan RS KC Bandar Lampung - {{ session.username }} ({{ session.role }})</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+
+    <div class="container">
+
+        <!-- Statistik -->
+        <div class="stats">
+            <div class="stat">Total Keluhan<b>{{ total_keluhan }}</b></div>
+            <div class="stat">Selesai<b>{{ selesai_keluhan }}</b></div>
+            <div class="stat">Belum Selesai<b>{{ belum_keluhan }}</b></div>
+        </div>
+
+        <!-- FORM TAMBAH KELUHAN -->
+        <form action="{{ url_for('tambah') }}" method="post">
+
+            <label>Tempat Kejadian</label>
+            <input type="text" name="tempat_kejadian" placeholder="Contoh: Rumah Sakit / IGD / Poli / Rawat Inap" required>
+
+            <label>Isi Keluhan</label>
+            <textarea name="nama" placeholder="Tuliskan keluhan" required></textarea>
+
+            <label>Tanggal Keluhan</label>
+            <input type="date" name="tanggal" required>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <label>Prioritas</label>
+            <select name="prioritas">
+                <option>Tinggi</option>
+                <option selected>Sedang</option>
+                <option>Rendah</option>
+            </select>
+
+            <button type="submit">➕ Tambah Keluhan</button>
+        </form>
+
+        <hr>
+
+        <!-- List Keluhan -->
+        {% for p in pekerjaan %}
+        <div class="card {% if p.selesai %}selesai{% else %}belum{% endif %}">
+            <b>{{ p.nama }}</b><br>
+            📍 <b>Tempat Kejadian:</b> {{ p.tempat_kejadian or "-" }}<br>
+            👤 <b>Pengirim:</b> {{ p.pengirim }}<br>
+            📆 <b>Tanggal:</b> {{ p.tanggal }}<br>
+            📅 <b>Deadline:</b> {{ p.deadline }}<br>
+            ⚠️ <b>Prioritas:<b> {{ p.prioritas}}<br>
+            <span class="prioritas-{{ p.prioritas }}">{{ p.prioritas }}</span><br>
+            <span class="status">
+                Status: {{ "✅ Selesai" if p.selesai else "⏳ Belum" }}
+            </span><br><br>
+
+            {% if not p.selesai %}
+            <a href="{{ url_for('selesai', i=loop.index0) }}" class="selesai">✅ Tandai Selesai</a>
+            {% endif %}
+            <a href="{{ url_for('hapus', i=loop.index0) }}" class="hapus">❌ Hapus</a>
+        </div>
+        {% endfor %}
+
+    </div>
+</body>
+
+</html>
+
+

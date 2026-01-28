@@ -1,0 +1,10 @@
+[
+  {"username": "admin", "password": "admin123", "role": "admin"},
+  {"username": "petugas1", "password": "petugas123", "role": "petugas"},
+  {"username": "petugas1", "password": "petugas123", "role": "petugas"},
+  {"username": "220251.ghina", "password": "220251", "role": "petugas"},
+  {"username": "210825.ayu", "password": "210825", "role": "petugas"},
+  {"username": "05033.heni", "password": "05033", "role": "petugas"},
+  {"username": "04068.beta", "password": "04068", "role": "petugas"},
+  {"username": "240499.rajab", "password": "240499", "role": "petugas"}
+]

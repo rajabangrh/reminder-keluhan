@@ -1,0 +1,20 @@
+[
+  {
+    "tempat_kejadian": "RS Belleza",
+    "nama": "Diskriminasi dan pelayanan tidak dijamin, a.n alda tujuan dr marina",
+    "tanggal": "2026-01-21",
+    "deadline": "2026-01-31",
+    "prioritas": "Tinggi",
+    "pengirim": "240499.rajab",
+    "selesai": false
+  },
+  {
+    "tempat_kejadian": "RS Jiwa",
+    "nama": "Pengaduan masuk melalui SIPP terkait ada riwayat pengobatan yang tida dilakukan oleh peserta an ANDI IRAWAN, RS Jiwa tidak memvalidasi data peserta dengan NIK dan biometrik Wajah",
+    "tanggal": "2026-01-20",
+    "deadline": "2026-01-31",
+    "prioritas": "Tinggi",
+    "pengirim": "240499.rajab",
+    "selesai": false
+  }
+]
